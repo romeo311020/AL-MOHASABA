@@ -1,0 +1,15 @@
+/*
+ * The project's own Arabic and English fonts have not been supplied yet.
+ * Put the files in src/assets/fonts/, add the @font-face rules below with the real
+ * file names and weights, then set --font-ar / --font-en. Nothing else needs to change.
+ * No external font service is used. Until then the device's system fonts are shown.
+ *
+ * @font-face { font-family: 'Mohasaba Arabic'; src: url('../assets/fonts/FILE.woff2') format('woff2');
+ *              font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+ * @font-face { font-family: 'Mohasaba Latin';  src: url('../assets/fonts/FILE.woff2') format('woff2');
+ *              font-weight: 400; font-display: swap; unicode-range: U+0000-024F, U+2000-206F; }
+ */
+:root {
+  --font-ar: 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+  --font-en: 'Segoe UI', system-ui, sans-serif;
+}
