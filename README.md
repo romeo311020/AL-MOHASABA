@@ -18,12 +18,12 @@ Node.js ‏20.19 أو أحدث (‏22.18+ لتشغيل `npm test`) ومشروع 
 
 ## متغيرات البيئة
 ```bash
-cp .env.example .env.local
+انسخ `.env.example` إلى `.env.local` ثم ضع قيم مشروعك داخل الملف.
 ```
 | المتغير | من أين |
 |---|---|
 | `VITE_SUPABASE_URL` | Project Settings → API |
-| `VITE_SUPABASE_ANON_KEY` | المفتاح العام فقط (anon / publishable) |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | المفتاح العام فقط (Publishable key أو anon public key القديم) |
 
 قيم `VITE_` تُدمج في ملفات المتصفح. **لا تضع أبدًا** مفتاح `service_role` أو `sb_secret_`؛ التطبيق يرفض العمل به.
 

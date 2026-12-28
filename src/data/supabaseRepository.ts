@@ -20,10 +20,13 @@ interface Database {
 }
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabasePublishableKey = (
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+)
 
-export const supabase = supabaseUrl && supabaseAnonKey
-  ? createClient<Database>(supabaseUrl, supabaseAnonKey)
+export const supabase = supabaseUrl && supabasePublishableKey
+  ? createClient<Database>(supabaseUrl, supabasePublishableKey)
   : null
 
 export class SupabaseAccountingRepository implements AccountingRepository {
@@ -36,7 +39,7 @@ export class SupabaseAccountingRepository implements AccountingRepository {
 
   async load(): Promise<AppData> {
     const client = supabase
-    if (!client) throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.')
+    if (!client) throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.')
     const userId = await this.getUserId(client)
     const { data, error } = await client.from('workspace_state').select('payload').eq('user_id', userId).single()
     if (error) throw new Error(`Unable to load accounting data: ${error.message}`)
@@ -45,7 +48,7 @@ export class SupabaseAccountingRepository implements AccountingRepository {
 
   async save(data: AppData): Promise<void> {
     const client = supabase
-    if (!client) throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.')
+    if (!client) throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.')
     const userId = await this.getUserId(client)
     const { error } = await client.from('workspace_state').upsert({ user_id: userId, payload: data })
     if (error) throw new Error(`Unable to save accounting data: ${error.message}`)

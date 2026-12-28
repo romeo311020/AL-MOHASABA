@@ -1,7 +1,10 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim()
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
+const key = (
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+)?.trim()
 
 /** A secret key in a browser bundle bypasses RLS, so the app refuses to start with one. */
 function isSecretKey(k: string): boolean {
@@ -14,7 +17,7 @@ function isSecretKey(k: string): boolean {
 }
 
 export const configError = !url || !key
-  ? 'لم يتم ضبط VITE_SUPABASE_URL و VITE_SUPABASE_ANON_KEY.'
+  ? 'لم يتم ضبط VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY.'
   : isSecretKey(key)
     ? 'المفتاح المستخدم سري (service_role). استبدله بمفتاح anon العام فورًا، ثم دوّر المفتاح السري من لوحة Supabase.'
     : null
